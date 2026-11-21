@@ -24,7 +24,46 @@ Alternatively, the server can use `APRIMO_TENANT`, `APRIMO_CLIENT_ID`, and `APRI
 
 ---
 
-## Claude Desktop
+## Local stdio (no HTTP)
+
+Claude Desktop can launch the server as a local process. There is no `mcp-remote` bridge and no `http://localhost:3000/mcp` URL. Credentials come from the `env` block below, or from a `.env` file in the project root.
+
+Build once so `dist/index.js` exists:
+
+```powershell
+npm install
+npm run build
+```
+
+Then use this in Claude Desktop (`%APPDATA%\Claude\claude_desktop_config.json` on Windows):
+
+```json
+{
+  "mcpServers": {
+    "aprimo-dam-local": {
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "C:\\Users\\DianaCarla.Elopre\\.cursor\\aprimo-dam-api-mcp\\dist\\index.js"
+      ],
+      "env": {
+        "APRIMO_ENVIRONMENT": "your-tenant",
+        "APRIMO_CLIENT_ID": "your-client-id",
+        "APRIMO_CLIENT_SECRET": "your-client-secret"
+      }
+    }
+  }
+}
+```
+
+`APRIMO_TENANT` is accepted as an alias for `APRIMO_ENVIRONMENT`. Restart Claude Desktop after saving. Do not also run `npm run dev` for this setup — Claude starts `dist/index.js` itself.
+
+The HTTP server (`npm start` / `dist/server.js`) is unchanged and is still what Azure runs.
+
+See also: [examples/claude-desktop-stdio.json](../examples/claude-desktop-stdio.json)
+
+---
+
+## Claude Desktop (hosted HTTP)
 
 Edit your Claude Desktop config file:
 

@@ -23,14 +23,16 @@ function headerValue(value: string | string[] | undefined): string | undefined {
  */
 export function resolveAprimoConfig(headers: Record<string, string | string[] | undefined>): AprimoConfig {
   const tenant =
-    headerValue(headers["x-aprimo-environment"]) ?? process.env.APRIMO_TENANT;
+    headerValue(headers["x-aprimo-environment"]) ??
+    process.env.APRIMO_TENANT ??
+    process.env.APRIMO_ENVIRONMENT;
   const clientId =
     headerValue(headers["x-aprimo-client-id"]) ?? process.env.APRIMO_CLIENT_ID;
   const clientSecret =
     headerValue(headers["x-aprimo-client-secret"]) ?? process.env.APRIMO_CLIENT_SECRET;
 
   const missing = [
-    !tenant && "X-Aprimo-Environment / APRIMO_TENANT",
+    !tenant && "X-Aprimo-Environment / APRIMO_TENANT / APRIMO_ENVIRONMENT",
     !clientId && "X-Aprimo-Client-Id / APRIMO_CLIENT_ID",
     !clientSecret && "X-Aprimo-Client-Secret / APRIMO_CLIENT_SECRET",
   ].filter(Boolean);
@@ -38,7 +40,7 @@ export function resolveAprimoConfig(headers: Record<string, string | string[] | 
   if (missing.length > 0) {
     throw new Error(
       `Missing Aprimo credentials: ${missing.join(", ")}. ` +
-        "Pass them as HTTP headers via mcp-remote, or set server environment variables.",
+        "Pass them as HTTP headers, or set APRIMO_ENVIRONMENT, APRIMO_CLIENT_ID, and APRIMO_CLIENT_SECRET.",
     );
   }
 

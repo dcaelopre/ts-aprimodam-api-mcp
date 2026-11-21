@@ -1,16 +1,12 @@
 import "dotenv/config";
 import { randomUUID } from "node:crypto";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { createMcpExpressApp } from "@modelcontextprotocol/sdk/server/express.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { isInitializeRequest, SUPPORTED_PROTOCOL_VERSIONS } from "@modelcontextprotocol/sdk/types.js";
 import type { Request, Response } from "express";
 import { AprimoClient } from "./aprimo/client.js";
 import { resolveAprimoConfig } from "./config.js";
-import { registerFieldDefinitionTools } from "./tools/field-definitions.js";
-import { registerRecordTools } from "./tools/records.js";
-import { registerSearchTools } from "./tools/search.js";
-import { registerUploadTools } from "./tools/upload.js";
+import { createServer } from "./create-server.js";
 
 interface McpSession {
   transport: StreamableHTTPServerTransport;
@@ -24,22 +20,6 @@ function validateProtocolVersion(req: Request, res: Response): boolean {
     return false;
   }
   return true;
-}
-
-function createServer(aprimo: AprimoClient): McpServer {
-  const server = new McpServer(
-    { name: "aprimo-dam-api-mcp", version: "0.1.0" },
-    {
-      instructions:
-        "This server integrates with Aprimo DAM. Record IDs are GUIDs — do not guess them. Use search_records to find assets by keywords, get_field_definitions for schema discovery, and upload_file → create_record to add assets.",
-    },
-  );
-
-  registerRecordTools(server, aprimo);
-  registerUploadTools(server, aprimo);
-  registerFieldDefinitionTools(server, aprimo);
-  registerSearchTools(server, aprimo);
-  return server;
 }
 
 const sessions: Record<string, McpSession> = {};

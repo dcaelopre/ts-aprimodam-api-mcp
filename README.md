@@ -55,13 +55,14 @@ npx @modelcontextprotocol/inspector
 
 ## Connect in Claude
 
+**Local, no HTTP.** Build once, then point Claude Desktop at `dist/index.js`. Claude starts that process over stdio. Full config: **[examples/claude-desktop-stdio.json](examples/claude-desktop-stdio.json)**.
+
 ```bash
-claude mcp add --transport http aprimo-dam http://localhost:3000/mcp
+npm install
+npm run build
 ```
 
-For Claude Desktop / Claude.ai, add a custom connector pointing to your deployed URL.
-
-**Client setup (Claude, Cursor, other LLMs):** see **[docs/client-configuration.md](docs/client-configuration.md)** — uses `mcp-remote` with `X-Aprimo-*` headers.
+**Hosted or local HTTP.** `npm run dev` listens on `http://localhost:3000/mcp`. Client setup for Claude, Cursor, and other LLMs is in **[docs/client-configuration.md](docs/client-configuration.md)**.
 
 ## Docker
 

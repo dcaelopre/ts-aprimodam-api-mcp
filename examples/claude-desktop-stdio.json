@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "aprimo-dam-local": {
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "C:\\Users\\DianaCarla.Elopre\\.cursor\\aprimo-dam-api-mcp\\dist\\index.js"
+      ],
+      "env": {
+        "APRIMO_ENVIRONMENT": "your-tenant",
+        "APRIMO_CLIENT_ID": "your-client-id",
+        "APRIMO_CLIENT_SECRET": "your-client-secret"
+      }
+    }
+  }
+}
