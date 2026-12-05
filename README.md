@@ -14,6 +14,7 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server that exposes 
 | `upload_file` | Upload a file to Aprimo and get an upload token for create_record |
 | `get_field_definitions` | List or look up Aprimo metadata field definitions (schema) |
 | `get_classification` | Read a classification by ID (name, labels, path) |
+| `get_classification_children` | List the child classifications (selectable values) under a classification |
 | `search_records` | Search records/assets by keywords across base and custom fields |
 
 ## Prerequisites

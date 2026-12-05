@@ -207,6 +207,23 @@ export class AprimoClient {
     });
   }
 
+  async getClassificationChildren(
+    classificationId: string,
+    options: { page?: number; pageSize?: number; signal?: AbortSignal } = {},
+  ): Promise<unknown> {
+    return this.apiRequest(
+      "GET",
+      `/classification/${encodeURIComponent(classificationId)}/children`,
+      {
+        selectHeaders: {
+          page: String(options.page ?? 1),
+          pagesize: String(options.pageSize ?? 100),
+        },
+        signal: options.signal,
+      },
+    );
+  }
+
   async searchRecords(options: SearchRecordsOptions): Promise<unknown> {
     const page = options.page ?? 1;
     const pageSize = options.pageSize ?? 50;
