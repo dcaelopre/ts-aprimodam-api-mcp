@@ -1,5 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { AprimoClient } from "./aprimo/client.js";
+import { registerClassificationTools } from "./tools/classifications.js";
 import { registerFieldDefinitionTools } from "./tools/field-definitions.js";
 import { registerRecordTools } from "./tools/records.js";
 import { registerSearchTools } from "./tools/search.js";
@@ -18,5 +19,6 @@ export function createServer(aprimo: AprimoClient): McpServer {
   registerUploadTools(server, aprimo);
   registerFieldDefinitionTools(server, aprimo);
   registerSearchTools(server, aprimo);
+  registerClassificationTools(server, aprimo);
   return server;
 }

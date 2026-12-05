@@ -201,6 +201,12 @@ export class AprimoClient {
     });
   }
 
+  async getClassification(classificationId: string, signal?: AbortSignal): Promise<unknown> {
+    return this.apiRequest("GET", `/classification/${encodeURIComponent(classificationId)}`, {
+      signal,
+    });
+  }
+
   async searchRecords(options: SearchRecordsOptions): Promise<unknown> {
     const page = options.page ?? 1;
     const pageSize = options.pageSize ?? 50;
