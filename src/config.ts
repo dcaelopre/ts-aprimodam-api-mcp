@@ -24,15 +24,15 @@ function headerValue(value: string | string[] | undefined): string | undefined {
 export function resolveAprimoConfig(headers: Record<string, string | string[] | undefined>): AprimoConfig {
   const tenant =
     headerValue(headers["x-aprimo-environment"]) ??
-    process.env.APRIMO_TENANT ??
-    process.env.APRIMO_ENVIRONMENT;
+    process.env.APRIMO_ENVIRONMENT ??
+    process.env.APRIMO_TENANT;
   const clientId =
     headerValue(headers["x-aprimo-client-id"]) ?? process.env.APRIMO_CLIENT_ID;
   const clientSecret =
     headerValue(headers["x-aprimo-client-secret"]) ?? process.env.APRIMO_CLIENT_SECRET;
 
   const missing = [
-    !tenant && "X-Aprimo-Environment / APRIMO_TENANT / APRIMO_ENVIRONMENT",
+    !tenant && "X-Aprimo-Environment / APRIMO_ENVIRONMENT / APRIMO_TENANT",
     !clientId && "X-Aprimo-Client-Id / APRIMO_CLIENT_ID",
     !clientSecret && "X-Aprimo-Client-Secret / APRIMO_CLIENT_SECRET",
   ].filter(Boolean);
